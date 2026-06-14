@@ -97,21 +97,21 @@ export default function Sidebar() {
     >
       {/* User avatar → profile */}
       <Tooltip title={user?.name || "My Profile"} placement="right" arrow>
-        <Avatar
-          component={NextLink}
-          href={userHref}
-          src={user?.image}
-          sx={{
-            width: 36, height: 36, fontSize: 12, fontWeight: 700,
-            bgcolor: D.primary, cursor: "pointer", textDecoration: "none",
-            border: "2px solid transparent",
-            "&:hover": { borderColor: D.primary, filter: "brightness(1.15)" },
-            transition: "all 150ms",
-            mb: 1,
-          }}
-        >
-          {initials}
-        </Avatar>
+        <NextLink href={userHref} style={{ textDecoration: "none" }}>
+          <Avatar
+            src={user?.image}
+            sx={{
+              width: 36, height: 36, fontSize: 12, fontWeight: 700,
+              bgcolor: D.primary, cursor: "pointer", textDecoration: "none",
+              border: "2px solid transparent",
+              "&:hover": { borderColor: D.primary, filter: "brightness(1.15)" },
+              transition: "all 150ms",
+              mb: 1,
+            }}
+          >
+            {initials}
+          </Avatar>
+        </NextLink>
       </Tooltip>
 
       <Divider sx={{ width: 36, borderColor: D.border, my: 0.5 }} />
